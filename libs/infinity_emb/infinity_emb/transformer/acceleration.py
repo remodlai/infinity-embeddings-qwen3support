@@ -36,6 +36,10 @@ def check_if_bettertransformer_possible(engine_args: "EngineArgs") -> bool:
     """verifies if attempting conversion to bettertransformers should be checked."""
     if not engine_args.bettertransformer:
         return False
+    
+    # Check if optimum is available before trying to use BetterTransformerManager
+    if not CHECK_OPTIMUM.is_available:
+        return False
 
     config = AutoConfig.from_pretrained(
         pretrained_model_name_or_path=engine_args.model_name_or_path,
